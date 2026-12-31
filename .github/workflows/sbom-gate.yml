@@ -1,7 +1,6 @@
-# Example workflow. Copy sbom_gate.py, policy/ and this file into the repo
-# you want to protect (this file belongs at that repo's
-# .github/workflows/sbom-gate.yml). Pin actions to full commit SHAs before
-# using this anywhere real.
+# CI for this repo, and an example to copy into a repo you want to protect
+# (it belongs at that repo's .github/workflows/sbom-gate.yml).
+# Pin actions to full commit SHAs before using this anywhere real.
 name: sbom-completeness-gate
 
 on:
@@ -16,6 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Demo (healthy PASS, broken FAIL)
+        run: bash demo.sh
 
       - name: Install Syft
         id: syft
@@ -32,12 +37,14 @@ jobs:
 
       # Fail closed BEFORE the vulnerability gate: a clean Grype/Trivy
       # result over an SBOM that saw nothing is not a clean result.
+      # In a real service repo, add --expect <ecosystem> for each
+      # ecosystem you ship and --baseline sbom-baseline.json committed
+      # from a known-good run.
       - name: SBOM completeness gate
         run: |
           python3 sbom_gate.py \
             --sbom syft.json \
             --repo . \
-            --expect cargo --baseline sbom-baseline.json \
             --summary-out sbom-summary.json
 
       # Optional policy-as-code layer over the same summary.
