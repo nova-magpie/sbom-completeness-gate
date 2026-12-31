@@ -49,8 +49,12 @@ LOCKFILES: dict[str, str] = {
     "pnpm-lock.yaml": "npm",
 }
 
+# Lockfiles under these dirs are not shipped dependencies: vendored/build
+# output, and test fixtures (a scanner repo's own fixture lockfiles must not
+# trip its own gate). Point --repo at a fixture dir directly to check it.
 SKIP_DIRS = {".git", "node_modules", "vendor", "target", ".venv", "venv",
-             "__pycache__", ".tox", "dist", "build"}
+             "__pycache__", ".tox", "dist", "build",
+             "fixtures", "testdata", "test-data"}
 
 # Syft artifact `type` -> normalised ecosystem (v1 claims cargo/npm;
 # other types are counted under their own name so totals stay honest).

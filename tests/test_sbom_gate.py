@@ -168,3 +168,18 @@ class TestGate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestFixtureLockfilesSkipped(unittest.TestCase):
+    def test_fixture_lockfiles_not_counted_from_repo_root(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            repo = Path(d)
+            (repo / "fixtures" / "repo-healthy").mkdir(parents=True)
+            (repo / "fixtures" / "repo-healthy" / "package-lock.json").write_text("{}")
+            (repo / "Cargo.lock").write_text("")
+            found = sbom_gate.find_lockfiles(repo)
+            self.assertEqual([f["path"] for f in found], ["Cargo.lock"])
+            # Pointing --repo at the fixture itself still checks it.
+            found2 = sbom_gate.find_lockfiles(repo / "fixtures" / "repo-healthy")
+            self.assertEqual([f["ecosystem"] for f in found2], ["npm"])

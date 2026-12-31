@@ -137,3 +137,6 @@ empty inventory and a green build. Exceptions are exact-match, owned
 and expiring, so a known scanner gap is a dated decision instead of a
 silent hole. Python extracts, Rego decides, and the whole thing sits
 inside a signed, attested delivery pipeline."
+
+
+Lockfile discovery skips vendored/build directories and test-fixture directories (`fixtures/`, `testdata/`, `test-data/`), so a scanner tool's own fixture lockfiles do not trip its own gate; point `--repo` at a fixture directory directly to check it.
