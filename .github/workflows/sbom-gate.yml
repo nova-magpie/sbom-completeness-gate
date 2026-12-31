@@ -1,0 +1,57 @@
+# Example workflow. Copy sbom_gate.py, policy/ and this file into the repo
+# you want to protect (this file belongs at that repo's
+# .github/workflows/sbom-gate.yml). Pin actions to full commit SHAs before
+# using this anywhere real.
+name: sbom-completeness-gate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sbom-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Syft
+        id: syft
+        uses: anchore/sbom-action/download-syft@v0
+
+      # Native Syft JSON carries the `unknowns` field the gate checks;
+      # CycloneDX is the portable artifact you publish/attest. Generate
+      # both from the same scan.
+      - name: Generate SBOMs
+        run: |
+          "${{ steps.syft.outputs.cmd }}" dir:. \
+            -o json=syft.json \
+            -o cyclonedx-json=sbom.cdx.json
+
+      # Fail closed BEFORE the vulnerability gate: a clean Grype/Trivy
+      # result over an SBOM that saw nothing is not a clean result.
+      - name: SBOM completeness gate
+        run: |
+          python3 sbom_gate.py \
+            --sbom syft.json \
+            --repo . \
+            --expect cargo --baseline sbom-baseline.json \
+            --summary-out sbom-summary.json
+
+      # Optional policy-as-code layer over the same summary.
+      # - name: Conftest over gate summary
+      #   run: conftest test sbom-summary.json --policy policy/
+
+      - name: Vulnerability gate (only reached with a plausible SBOM)
+        run: echo "run grype sbom:sbom.cdx.json --fail-on high here"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sbom
+          path: |
+            syft.json
+            sbom.cdx.json
+            sbom-summary.json
