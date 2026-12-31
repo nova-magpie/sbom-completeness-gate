@@ -1,0 +1,1 @@
+{"artifacts":[{"name":"time","purl":"pkg:cargo/time@0.3.36","type":"rust-crate","version":"0.3.36"},{"name":"serde","purl":"pkg:cargo/serde@1.0.219","type":"rust-crate","version":"1.0.219"},{"name":"lodash","purl":"pkg:npm/lodash@4.17.21","type":"npm","version":"4.17.21"},{"name":"express","purl":"pkg:npm/express@4.21.2","type":"npm","version":"4.21.2"}],"unknowns":[]}

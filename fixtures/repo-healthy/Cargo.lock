@@ -1,0 +1,6 @@
+# Fixture only: presence of this lockfile is what the gate cross-checks.
+version = 4
+
+[[package]]
+name = "time"
+version = "0.3.36"

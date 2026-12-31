@@ -1,0 +1,8 @@
+# Fixture only. The \x74 escape below is TOML 1.1 syntax: cargo accepts it,
+# older Syft Cargo.lock parsers did not (anchore/syft#5787), which is the
+# fail-open this gate exists to catch.
+version = 4
+
+[[package]]
+name = "\x74ime"
+version = "0.1.45"

@@ -1,0 +1,1 @@
+[{"expires":"2027-01-31","owner":"ayush","reason":"EXAMPLE ONLY - known Syft TOML 1.1 Cargo.lock parser gap (anchore/syft#5787); remove when the fixed Syft release is adopted","unknown":"rust-cargo-lock-cataloger: unable to load Cargo.lock for parsing: (15, 11): invalid escape sequence: \\x"}]

@@ -1,0 +1,1 @@
+{"artifacts":[{"name":"lodash","purl":"pkg:npm/lodash@4.17.21","type":"npm","version":"4.17.21"},{"name":"express","purl":"pkg:npm/express@4.21.2","type":"npm","version":"4.21.2"}],"unknowns":["rust-cargo-lock-cataloger: unable to load Cargo.lock for parsing: (15, 11): invalid escape sequence: \\x"]}
